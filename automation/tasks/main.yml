@@ -1,0 +1,41 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for automation
+- name: Install Git,nginx,docker.io
+  apt:
+    name: git,nginx,docker.io
+    state: present
+
+- name: Add user 'devops'
+  user:
+    name: devops
+    state: present
+
+- name: Starts and enables nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: starts and enables docker
+  service:
+    name: docker
+    state: started
+    enabled: yes
+
+- name: Check system memory
+  shell: free -h > resource_tracker.log
+
+- name: check disk space
+  shell: df -h > resource_tracker.log
+
+- name: check number of cores
+  shell: nproc > resource_tracker.log
+
+- name: check uptime
+  shell: uptime > resource_tracker.log
+
+
+
+
+
